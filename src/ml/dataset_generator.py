@@ -5,8 +5,10 @@ import pandas as pd
 
 def generate_normal_network_data(samples=1000, random_state=42):
     """
-    Generate synthetic network observations representing
-    relatively normal activity.
+    Generate synthetic normal network observations.
+
+    Includes low, moderate, and higher-volume normal
+    connection patterns to improve model coverage.
     """
 
     if samples < 1:
@@ -14,12 +16,30 @@ def generate_normal_network_data(samples=1000, random_state=42):
 
     rng = np.random.default_rng(random_state)
 
+    # Generate a range of normal connection volumes.
+    connection_count = rng.poisson(4, samples) + 1
+
+    unique_ports = []
+    unique_destinations = []
+
+    for count in connection_count:
+        # Unique ports and destinations cannot exceed
+        # the total number of observed connections.
+        max_ports = min(count, 5)
+        max_destinations = min(count, 6)
+
+        unique_ports.append(
+            rng.integers(1, max_ports + 1)
+        )
+
+        unique_destinations.append(
+            rng.integers(1, max_destinations + 1)
+        )
+
     data = {
-        "connection_count": rng.poisson(8, samples),
-        "unique_ports": rng.poisson(3, samples),
-        "unique_destinations": rng.poisson(4, samples),
-        "failed_connections": rng.poisson(1, samples),
-        "bytes_sent": rng.lognormal(9, 1, samples).astype(int)
+        "connection_count": connection_count,
+        "unique_ports": unique_ports,
+        "unique_destinations": unique_destinations
     }
 
     return pd.DataFrame(data)
@@ -28,7 +48,7 @@ def generate_normal_network_data(samples=1000, random_state=42):
 if __name__ == "__main__":
     dataset = generate_normal_network_data()
 
-    print("\n[+] Generated network training dataset")
+    print("\n[+] Generated synthetic normal network dataset")
     print(f"Total samples: {len(dataset)}")
 
     print("\nDataset preview:")

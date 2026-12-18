@@ -15,16 +15,12 @@ test_data = pd.DataFrame([
     {
         "connection_count": 8,
         "unique_ports": 3,
-        "unique_destinations": 4,
-        "failed_connections": 1,
-        "bytes_sent": 9000
+        "unique_destinations": 4
     },
     {
         "connection_count": 500,
         "unique_ports": 100,
-        "unique_destinations": 200,
-        "failed_connections": 50,
-        "bytes_sent": 5000000
+        "unique_destinations": 200
     }
 ])
 

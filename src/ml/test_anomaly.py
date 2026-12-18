@@ -9,7 +9,10 @@ from src.ml.dataset_generator import generate_normal_network_data
 training_data = generate_normal_network_data(samples=1000)
 
 # Initialize and train the model
-detector = NetworkAnomalyDetector(contamination=0.05)
+detector = NetworkAnomalyDetector(
+    contamination=0.05,
+    random_state=42
+)
 detector.train(training_data)
 
 # Create test observations
@@ -17,37 +20,27 @@ test_data = pd.DataFrame([
     {
         "connection_count": 8,
         "unique_ports": 3,
-        "unique_destinations": 4,
-        "failed_connections": 1,
-        "bytes_sent": 9000
+        "unique_destinations": 4
     },
     {
         "connection_count": 500,
         "unique_ports": 100,
-        "unique_destinations": 200,
-        "failed_connections": 50,
-        "bytes_sent": 5000000
+        "unique_destinations": 200
     },
     {
         "connection_count": 10,
         "unique_ports": 4,
-        "unique_destinations": 5,
-        "failed_connections": 2,
-        "bytes_sent": 12000
+        "unique_destinations": 5
     },
     {
         "connection_count": 300,
         "unique_ports": 80,
-        "unique_destinations": 150,
-        "failed_connections": 100,
-        "bytes_sent": 3000000
+        "unique_destinations": 150
     }
 ])
 
 # Predict anomalies
 predictions = detector.predict(test_data)
-
-# Calculate anomaly scores
 scores = detector.anomaly_scores(test_data)
 
 # Display results

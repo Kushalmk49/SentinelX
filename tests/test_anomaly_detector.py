@@ -10,7 +10,10 @@ from src.ml.dataset_generator import generate_normal_network_data
 def trained_detector():
     training_data = generate_normal_network_data(samples=1000)
 
-    detector = NetworkAnomalyDetector(contamination=0.05)
+    detector = NetworkAnomalyDetector(
+        contamination=0.05,
+        random_state=42
+    )
     detector.train(training_data)
 
     return detector
@@ -24,9 +27,7 @@ def test_detects_extreme_network_activity(trained_detector):
     unusual_data = pd.DataFrame([{
         "connection_count": 500,
         "unique_ports": 100,
-        "unique_destinations": 200,
-        "failed_connections": 50,
-        "bytes_sent": 5000000
+        "unique_destinations": 200
     }])
 
     prediction = trained_detector.predict(unusual_data)
@@ -38,9 +39,7 @@ def test_predicts_normal_network_activity(trained_detector):
     normal_data = pd.DataFrame([{
         "connection_count": 8,
         "unique_ports": 3,
-        "unique_destinations": 4,
-        "failed_connections": 1,
-        "bytes_sent": 9000
+        "unique_destinations": 4
     }])
 
     prediction = trained_detector.predict(normal_data)
@@ -54,9 +53,7 @@ def test_prediction_requires_training():
     data = pd.DataFrame([{
         "connection_count": 8,
         "unique_ports": 3,
-        "unique_destinations": 4,
-        "failed_connections": 1,
-        "bytes_sent": 9000
+        "unique_destinations": 4
     }])
 
     with pytest.raises(RuntimeError):
